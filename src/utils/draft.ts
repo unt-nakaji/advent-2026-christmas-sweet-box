@@ -3,8 +3,6 @@ import type { Draft, Slot } from '@/types/draft'
 import { createCalendarId } from '@/utils/id'
 import { isRecord, isSweet, SWEET_COUNT } from '@/utils/validation'
 
-export const DEFAULT_TITLE = 'お菓子のアドベントカレンダー'
-
 const STORAGE_KEY = 'christmas-sweet-box:draft'
 
 const createSlots = (sweets: (Sweet | null)[] = []): Slot[] =>
@@ -14,12 +12,19 @@ const createSlots = (sweets: (Sweet | null)[] = []): Slot[] =>
   }))
 
 export const createEmptyDraft = (): Draft => ({
-  info: { title: '', sender: '', recipient: '', message: '' },
   slots: createSlots(),
   customSweets: [],
 })
 
-const toText = (value: unknown) => (typeof value === 'string' ? value : '')
+/** 以前の下書きに残っているオリジナルのURLとコメントは引き継がない */
+function toSweet(value: unknown): Sweet | null {
+  if (!isSweet(value)) return null
+  if (value.source === 'preset') return value
+
+  const { id, name, illustrationId, source } = value
+  return { id, name, illustrationId, source }
+}
+
 const toArray = (value: unknown): unknown[] => (Array.isArray(value) ? value : [])
 
 export function loadDraft(): Draft {
@@ -27,20 +32,11 @@ export function loadDraft(): Draft {
     const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null')
     if (!isRecord(saved)) return createEmptyDraft()
 
-    const info = isRecord(saved.info) ? saved.info : {}
     return {
-      info: {
-        title: toText(info.title),
-        sender: toText(info.sender),
-        recipient: toText(info.recipient),
-        message: toText(info.message),
-      },
       slots: createSlots(
-        toArray(saved.slots).map((slot) =>
-          isRecord(slot) && isSweet(slot.sweet) ? slot.sweet : null,
-        ),
+        toArray(saved.slots).map((slot) => (isRecord(slot) ? toSweet(slot.sweet) : null)),
       ),
-      customSweets: toArray(saved.customSweets).filter(isSweet),
+      customSweets: toArray(saved.customSweets).flatMap((sweet) => toSweet(sweet) ?? []),
     }
   } catch {
     return createEmptyDraft()
@@ -67,18 +63,14 @@ export function fillEmptySlots(slots: Slot[], candidates: Sweet[]): Slot[] {
   })
 }
 
-/** 25枠が揃っている場合だけ、新しいIDのカレンダーを発行する */
-export function issueCalendar({ info, slots }: Draft): CalendarData | null {
+/** すべての枠が揃っている場合だけ、新しいIDのカレンダーを発行する */
+export function issueCalendar({ slots }: Draft): CalendarData | null {
   const sweets = slots.flatMap(({ sweet }) => sweet ?? [])
   if (sweets.length !== SWEET_COUNT) return null
 
   return {
     version: 1,
     id: createCalendarId(),
-    title: info.title.trim() || DEFAULT_TITLE,
-    sender: info.sender.trim() || undefined,
-    recipient: info.recipient.trim() || undefined,
-    message: info.message.trim() || undefined,
     sweets,
   }
 }

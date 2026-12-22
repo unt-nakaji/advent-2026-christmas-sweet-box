@@ -8,6 +8,8 @@ type Brand = {
   name: string
   /** 図鑑のタブに表示する短い名前 */
   label: string
+  /** お店のお菓子すべてのコメントに添える案内 */
+  note?: string
   items: Item[]
 }
 
@@ -311,6 +313,7 @@ const brands: Brand[] = [
     id: 'maxims',
     name: 'マキシム・ド・パリ',
     label: 'マキシム',
+    note: 'マキシム・ド・パリのお菓子は、KALDIで売っていることもあります。',
     items: [
       [
         'クレープ ダンテル ショコラ ノワール 18個入り',
@@ -585,7 +588,7 @@ const brands: Brand[] = [
 ]
 
 export const presetGroups: { label: string; sweets: Sweet[] }[] = brands.map(
-  ({ id, name: brand, label, items }) => ({
+  ({ id, name: brand, label, note = '', items }) => ({
     label,
     sweets: items.map(([name, illustrationId, officialUrl, comment], index) => ({
       id: `${id}-${index + 1}`,
@@ -593,7 +596,7 @@ export const presetGroups: { label: string; sweets: Sweet[] }[] = brands.map(
       name,
       officialUrl,
       illustrationId,
-      comment,
+      comment: comment + note,
       source: 'preset',
     })),
   }),

@@ -18,6 +18,7 @@ import {
   useSortable,
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
+import { ChristmasDay } from '@/components/calendar/ChristmasDay'
 import { SweetIllustration } from '@/components/sweets/SweetIllustration'
 import type { Slot } from '@/types/draft'
 
@@ -117,6 +118,7 @@ export function BoxEditor({ slots, onChange, onRemove }: Props) {
                 onRemove={() => onRemove(slot.key)}
               />
             ))}
+            <ChristmasDay />
           </ol>
         </div>
       </SortableContext>

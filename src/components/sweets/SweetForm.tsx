@@ -4,27 +4,23 @@ import { SweetIllustration } from '@/components/sweets/SweetIllustration'
 import { illustrationIds, illustrationLabels, type IllustrationId } from '@/data/illustrations'
 import type { Sweet } from '@/types/calendar'
 import { createId } from '@/utils/id'
-import { isSafeUrl } from '@/utils/validation'
+import { CUSTOM_NAME_MAX_LENGTH } from '@/utils/validation'
 
 type Props = {
   onAdd: (sweet: Sweet) => void
 }
 
-const emptyValues = { name: '', officialUrl: '', comment: '' }
-
 export function SweetForm({ onAdd }: Props) {
-  const [values, setValues] = useState(emptyValues)
+  const [value, setValue] = useState('')
   const [illustrationId, setIllustrationId] = useState<IllustrationId>('chocolate')
   const [showErrors, setShowErrors] = useState(false)
 
-  const name = values.name.trim()
-  const officialUrl = values.officialUrl.trim()
+  const name = value.trim()
   const nameError = name ? undefined : '商品名を入力してください'
-  const urlError = isSafeUrl(officialUrl) ? undefined : 'https:// から始まるURLを入力してください'
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (nameError || urlError) {
+    if (nameError) {
       setShowErrors(true)
       return
     }
@@ -32,9 +28,7 @@ export function SweetForm({ onAdd }: Props) {
     onAdd({
       id: `custom-${createId()}`,
       name,
-      officialUrl,
       illustrationId,
-      comment: values.comment.trim() || undefined,
       source: 'custom',
     })
   }
@@ -44,21 +38,14 @@ export function SweetForm({ onAdd }: Props) {
       <TextField
         label="商品名"
         required
-        maxLength={40}
-        value={values.name}
+        maxLength={CUSTOM_NAME_MAX_LENGTH}
+        value={value}
         error={showErrors ? nameError : undefined}
-        onChange={(value) => setValues({ ...values, name: value })}
+        onChange={setValue}
       />
-      <TextField
-        label="公式サイトURL"
-        type="url"
-        required
-        maxLength={300}
-        placeholder="https://"
-        value={values.officialUrl}
-        error={showErrors ? urlError : undefined}
-        onChange={(value) => setValues({ ...values, officialUrl: value })}
-      />
+      <p className="sweet-form__note">
+        共有URLを受け取った人に表示されます。名前や連絡先などの個人情報は書かないでください。
+      </p>
       <fieldset className="illustration-picker">
         <legend>イラスト</legend>
         {illustrationIds.map((id) => (
@@ -74,12 +61,6 @@ export function SweetForm({ onAdd }: Props) {
           </label>
         ))}
       </fieldset>
-      <TextField
-        label="コメント"
-        maxLength={80}
-        value={values.comment}
-        onChange={(value) => setValues({ ...values, comment: value })}
-      />
       <button type="submit" className="button">
         登録して箱に入れる
       </button>

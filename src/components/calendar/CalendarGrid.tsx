@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { CalendarDoor } from '@/components/calendar/CalendarDoor'
+import { ChristmasDay } from '@/components/calendar/ChristmasDay'
 import type { Sweet } from '@/types/calendar'
 
 type Props = {
@@ -45,6 +46,7 @@ export function CalendarGrid({ sweets, openedDays, onOpen, onReview }: Props) {
             </li>
           )
         })}
+        <ChristmasDay />
       </ol>
     </div>
   )

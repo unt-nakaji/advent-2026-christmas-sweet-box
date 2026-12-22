@@ -1,11 +1,10 @@
-import { useEffect, useId, useState } from 'react'
+import { useId, useState } from 'react'
 import { CalendarGrid } from '@/components/calendar/CalendarGrid'
 import { CalendarHeader } from '@/components/calendar/CalendarHeader'
 import { CalendarProgress } from '@/components/calendar/CalendarProgress'
 import { OpeningModal } from '@/components/calendar/OpeningModal'
 import { Modal } from '@/components/common/Modal'
 import { ShareArea } from '@/components/share/ShareArea'
-import { SITE_SHORT_NAME } from '@/data/site'
 import { useCalendar } from '@/hooks/useCalendar'
 import { useOpeningState } from '@/hooks/useOpeningState'
 import type { CalendarData } from '@/types/calendar'
@@ -22,10 +21,6 @@ function CalendarView({ calendar }: { calendar: CalendarData }) {
   const shareHeadingId = useId()
   const [selection, setSelection] = useState<Selection | null>(null)
 
-  useEffect(() => {
-    document.title = `${calendar.title} | ${SITE_SHORT_NAME}`
-  }, [calendar.title])
-
   const review = (day: number) => setSelection({ day, isNew: false })
 
   const open = (day: number) => {
@@ -40,7 +35,7 @@ function CalendarView({ calendar }: { calendar: CalendarData }) {
 
   return (
     <main className="calendar">
-      <CalendarHeader calendar={calendar} />
+      <CalendarHeader />
       <CalendarGrid
         sweets={calendar.sweets}
         openedDays={openedDays}

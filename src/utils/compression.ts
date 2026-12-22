@@ -8,22 +8,21 @@ const SHARE_CODE_PATTERN = /^(\d{3,})-([\w-]+)$/
 const SEED_BYTES = 4
 const CHECKSUM_BYTES = 2
 
-type PackedSweet = number | [name: string, url: string, illustration: string, comment?: string]
+type PackedSweet = number | [name: string, illustration: string]
 
-const packSweet = ({ id, name, officialUrl, illustrationId, comment }: Sweet): PackedSweet =>
-  presetCodeById.get(id) ?? [name, officialUrl, illustrationId, comment || undefined]
+const packSweet = ({ id, name, illustrationId }: Sweet): PackedSweet =>
+  presetCodeById.get(id) ?? [name, illustrationId]
 
 function unpackSweet(packed: unknown, index: number): unknown {
   if (typeof packed === 'number') return presetByCode.get(packed)
   if (!Array.isArray(packed)) return null
 
-  const [name, officialUrl, illustrationId, comment] = packed
+  // 細工されたURLにリンクや文章が足されていても、ここで読み捨てる
+  const [name, illustrationId] = packed
   return {
     id: `custom-${index + 1}`,
     name,
-    officialUrl,
     illustrationId,
-    comment: comment ?? undefined,
     source: 'custom',
   }
 }
@@ -66,8 +65,7 @@ export function encodeCalendar(data: CalendarData): string {
   const [, serial, seedHex] = ID_PATTERN.exec(data.id) ?? []
   if (!serial || !seedHex) throw new Error(`カレンダーIDの形式が不正です: ${data.id}`)
 
-  const { title, sender = '', recipient = '', message = '', sweets } = data
-  const json = JSON.stringify([title, sender, recipient, message, ...sweets.map(packSweet)])
+  const json = JSON.stringify(data.sweets.map(packSweet))
   const payload = padForSafeEnding(compressToUint8Array(json))
   const checksum = getChecksum(payload)
   const seed = Uint8Array.from({ length: SEED_BYTES }, (_, index) =>
@@ -91,18 +89,13 @@ export function decodeCalendar(encoded: string): CalendarData | null {
 
     // lz-string の出力は常に偶数長なので、奇数なら末尾は詰め物
     const compressed = payload.slice(0, payload.length - (payload.length % 2))
-    const values: unknown = JSON.parse(decompressFromUint8Array(compressed))
-    if (!Array.isArray(values)) return null
+    const sweets: unknown = JSON.parse(decompressFromUint8Array(compressed))
+    if (!Array.isArray(sweets)) return null
 
-    const [title, sender, recipient, message, ...sweets] = values
     const seedHex = Array.from(seed, (byte) => byte.toString(16).padStart(2, '0')).join('')
     const data: unknown = {
       version: 1,
       id: `${serial}-${seedHex}`,
-      title,
-      sender: sender || undefined,
-      recipient: recipient || undefined,
-      message: message || undefined,
       sweets: sweets.map(unpackSweet),
     }
     return isCalendarData(data) ? data : null

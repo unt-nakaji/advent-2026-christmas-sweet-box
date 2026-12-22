@@ -18,10 +18,7 @@ export function HomePage() {
           <span key={line}>{line}</span>
         ))}
       </h1>
-      <p>
-        <span>「おいしい25日間」を</span>
-        <span>選んで贈るアドベントBOX</span>
-      </p>
+      <p>選んで贈るアドベントBOX</p>
       <a className="button" href={getCreateUrl()}>
         カレンダーを作る
       </a>

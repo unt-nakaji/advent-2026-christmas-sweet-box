@@ -1,20 +1,19 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { CalendarGrid } from '@/components/calendar/CalendarGrid'
 import { CalendarHeader } from '@/components/calendar/CalendarHeader'
-import { BasicInfoStep } from '@/components/create/BasicInfoStep'
 import { BoxEditor } from '@/components/create/BoxEditor'
 import { ShareArea } from '@/components/share/ShareArea'
 import { SweetPicker } from '@/components/sweets/SweetPicker'
-import { SITE_SHORT_NAME } from '@/data/site'
+import { SITE_NAME } from '@/data/site'
 import { presetSweets } from '@/data/sweets'
 import { useDraft } from '@/hooks/useDraft'
 import type { CalendarData } from '@/types/calendar'
 import { issueCalendar } from '@/utils/draft'
 import { createShareUrl, getSiteRoot } from '@/utils/url'
+import { SWEET_COUNT } from '@/utils/validation'
 
 const stepTitles = {
-  info: 'ギフトカードを書く',
-  sweets: 'お菓子を25個詰める',
+  sweets: `お菓子を${SWEET_COUNT}個詰める`,
   share: 'シェアで贈る',
 }
 
@@ -24,9 +23,8 @@ const steps = Object.keys(stepTitles) as Step[]
 const noop = () => {}
 
 export function CreatePage() {
-  const { draft, setInfo, addSweet, addCustomSweet, removeSweet, fillRest, setSlots, reset } =
-    useDraft()
-  const [step, setStep] = useState<Step>('info')
+  const { draft, addSweet, addCustomSweet, removeSweet, fillRest, setSlots, reset } = useDraft()
+  const [step, setStep] = useState<Step>('sweets')
   const [calendar, setCalendar] = useState<CalendarData | null>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const shareHeadingId = useId()
@@ -36,7 +34,7 @@ export function CreatePage() {
   const isFull = remaining === 0
 
   useEffect(() => {
-    document.title = `カレンダーを作る | ${SITE_SHORT_NAME}`
+    document.title = `カレンダーを作る | ${SITE_NAME}`
   }, [])
 
   useEffect(() => {
@@ -54,13 +52,13 @@ export function CreatePage() {
   const startOver = () => {
     if (!window.confirm('入力した内容とお菓子をすべて消して、最初から作り直しますか？')) return
     reset()
-    setStep('info')
+    setStep('sweets')
   }
 
   return (
     <main className="create">
       <header className="create__header">
-        <a href={getSiteRoot()}>{SITE_SHORT_NAME}</a>
+        <a href={getSiteRoot()}>{SITE_NAME}</a>
         <ol className="create__steps">
           {steps.map((name) => (
             <li key={name} aria-current={name === step ? 'step' : undefined}>
@@ -72,10 +70,6 @@ export function CreatePage() {
           {stepTitles[step]}
         </h1>
       </header>
-
-      {step === 'info' && (
-        <BasicInfoStep info={draft.info} onChange={setInfo} onNext={() => setStep('sweets')} />
-      )}
 
       {step === 'sweets' && (
         <>
@@ -93,10 +87,7 @@ export function CreatePage() {
             />
           </div>
           <div className="create__bar">
-            <p role="status">{isFull ? '25個そろいました' : `あと${remaining}個`}</p>
-            <button type="button" className="button button--ghost" onClick={() => setStep('info')}>
-              戻る
-            </button>
+            <p role="status">{isFull ? `${SWEET_COUNT}個そろいました` : `あと${remaining}個`}</p>
             {isFull ? (
               <button type="button" className="button" onClick={finish}>
                 完成させる
@@ -117,7 +108,7 @@ export function CreatePage() {
       {step === 'share' && calendar && (
         <div className="create__finish">
           <div className="create__preview" inert>
-            <CalendarHeader calendar={calendar} />
+            <CalendarHeader />
             <CalendarGrid sweets={calendar.sweets} openedDays={[]} onOpen={noop} onReview={noop} />
           </div>
           <div className="create__share">

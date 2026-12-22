@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { SITE_NAME } from '@/data/site'
 import type { CalendarData } from '@/types/calendar'
 import { createShareUrl } from '@/utils/url'
 
@@ -27,8 +28,8 @@ export function ShareArea({ calendar, heading, headingId }: Props) {
   const share = async () => {
     try {
       await navigator.share({
-        title: calendar.title,
-        text: `${calendar.sender ? `${calendar.sender}さんから` : ''}お菓子のアドベントカレンダーが届きました`,
+        title: SITE_NAME,
+        text: 'お菓子のアドベントカレンダーが届きました',
         url,
       })
     } catch (error) {

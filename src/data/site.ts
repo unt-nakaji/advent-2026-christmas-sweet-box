@@ -1,4 +1,3 @@
-export const SITE_NAME_LINES = ['私の考えた', 'さいきょうのお菓子BOX'] as const
+export const SITE_NAME_LINES = ['クリスマスまで', 'おいしい24日間'] as const
 
-/** ページ上部やタブなど、狭い場所で使う短い名前 */
-export const SITE_SHORT_NAME = SITE_NAME_LINES[1]
+export const SITE_NAME = SITE_NAME_LINES.join('')

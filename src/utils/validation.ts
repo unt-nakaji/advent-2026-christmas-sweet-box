@@ -1,7 +1,11 @@
 import { illustrationIds, type IllustrationId } from '@/data/illustrations'
 import type { CalendarData, Sweet } from '@/types/calendar'
 
-export const SWEET_COUNT = 25
+export const SWEET_COUNT = 24
+export const CUSTOM_NAME_MAX_LENGTH = 20
+
+/** お菓子は入れず、クリスマス当日として見せるマス */
+export const CHRISTMAS_DAY = SWEET_COUNT + 1
 
 export const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -23,19 +27,16 @@ export const isSweet = (value: unknown): value is Sweet =>
   isFilledString(value.id) &&
   isOptionalString(value.brand) &&
   isFilledString(value.name) &&
-  isSafeUrl(value.officialUrl) &&
+  (value.officialUrl === undefined || isSafeUrl(value.officialUrl)) &&
   isIllustrationId(value.illustrationId) &&
   isOptionalString(value.comment) &&
-  (value.source === 'preset' || value.source === 'custom')
+  (value.source === 'preset' ||
+    (value.source === 'custom' && value.name.length <= CUSTOM_NAME_MAX_LENGTH))
 
 export const isCalendarData = (value: unknown): value is CalendarData =>
   isRecord(value) &&
   value.version === 1 &&
   isFilledString(value.id) &&
-  isFilledString(value.title) &&
-  isOptionalString(value.sender) &&
-  isOptionalString(value.recipient) &&
-  isOptionalString(value.message) &&
   Array.isArray(value.sweets) &&
   value.sweets.length === SWEET_COUNT &&
   value.sweets.every(isSweet)

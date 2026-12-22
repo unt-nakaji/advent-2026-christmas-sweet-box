@@ -4,7 +4,5 @@ import App from '@/App'
 
 test('アプリのタイトルを表示する', () => {
   render(<App />)
-  expect(
-    screen.getByRole('heading', { name: /私の考えた\s*さいきょうのお菓子BOX/ }),
-  ).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'クリスマスまでおいしい24日間' })).toBeInTheDocument()
 })

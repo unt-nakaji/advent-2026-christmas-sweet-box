@@ -66,11 +66,13 @@ export function OpeningModal({ day, sweet, isNew, onPrevious, onNext, onClose }:
       </p>
       <h2 id={titleId}>{sweet.name}</h2>
       {sweet.comment && <p className="opening__comment">{sweet.comment}</p>}
-      <a className="button" href={sweet.officialUrl} target="_blank" rel="noopener noreferrer">
-        公式サイトを見る
-        <NewTabIcon />
-        <small>外部サイト：{new URL(sweet.officialUrl).hostname}</small>
-      </a>
+      {sweet.officialUrl && (
+        <a className="button" href={sweet.officialUrl} target="_blank" rel="noopener noreferrer">
+          公式サイトを見る
+          <NewTabIcon />
+          <small>外部サイト：{new URL(sweet.officialUrl).hostname}</small>
+        </a>
+      )}
       <div className="opening__nav">
         <button type="button" onClick={onPrevious} disabled={!onPrevious}>
           ← 前へ

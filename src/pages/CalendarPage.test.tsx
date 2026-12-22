@@ -28,13 +28,29 @@ test('好きな扉を開けると商品詳細が表示され、履歴が再読�
   expect(screen.getByRole('heading', { name: sampleCalendar.sweets[12].name })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: /公式サイトを見る/ })).toHaveAttribute(
     'href',
-    sampleCalendar.sweets[12].officialUrl,
+    sampleCalendar.sweets[12].officialUrl!,
   )
 
   unmount()
   render(<CalendarPage />)
   expect(screen.getByRole('button', { name: /^13番.*開封済み/ })).toBeInTheDocument()
-  expect(screen.getByRole('status')).toHaveTextContent('開封済み 1個 ／ 未開封 24個')
+  expect(screen.getByRole('status')).toHaveTextContent('開封済み 1個 ／ 未開封 23個')
+})
+
+test('公式サイトURLのないお菓子にはリンクを表示しない', async () => {
+  const [first, ...rest] = sampleCalendar.sweets
+  const custom = { ...first, id: 'custom-1', officialUrl: undefined, source: 'custom' as const }
+  show({ ...sampleCalendar, sweets: [custom, ...rest] })
+  await openDoor(1)
+
+  expect(screen.getByRole('heading', { name: first.name })).toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: /公式サイトを見る/ })).not.toBeInTheDocument()
+})
+
+test('25日目は開けられないクリスマスのマスとして表示する', () => {
+  show(sampleCalendar)
+  expect(screen.getByRole('listitem', { name: '25日 クリスマス' })).toBeInTheDocument()
+  expect(screen.getAllByRole('button', { name: /番の扉を開ける/ })).toHaveLength(24)
 })
 
 test('前後移動は開封済みの扉だけを対象にする', async () => {
@@ -57,9 +73,9 @@ test('別のカレンダーの開封履歴は混ざらない', async () => {
   expect(screen.getByRole('status')).toHaveTextContent('開封済み 0個')
 })
 
-test('25個すべて開封すると完成メッセージを表示する', async () => {
+test('24個すべて開封すると完成メッセージを表示する', async () => {
   show(sampleCalendar)
-  for (let day = 1; day <= 25; day++) {
+  for (let day = 1; day <= 24; day++) {
     await openDoor(day)
     await closeModal()
   }

@@ -9,9 +9,7 @@ import { createShareUrl } from '@/utils/url'
 const customSweet: Sweet = {
   id: 'custom-1',
   name: '手作りクッキー',
-  officialUrl: 'https://example.com/',
   illustrationId: 'cookie',
-  comment: 'がんばって焼きました🍪',
   source: 'custom',
 }
 
@@ -30,9 +28,14 @@ test('サブパスを保った短い共有URLを生成し、元のデータに�
   expect(decodeCalendar(url.hash.slice(1))).toEqual(sampleCalendar)
 })
 
-test('オリジナルのお菓子と宛名も復元できる', () => {
-  const calendar = { ...withFirstSweet({}), recipient: 'あなた' }
+test('オリジナルのお菓子も復元できる', () => {
+  const calendar = withFirstSweet({})
   expect(decodeCalendar(encodeCalendar(calendar))).toEqual(calendar)
+})
+
+test('オリジナルのお菓子のリンクとコメントは共有しない', () => {
+  const calendar = withFirstSweet({ officialUrl: 'https://example.com/', comment: '文章' })
+  expect(decodeCalendar(encodeCalendar(calendar))).toEqual(withFirstSweet({}))
 })
 
 test('連番が増え、同じ中身でも毎回違う英数字終わりの文字列になる', () => {
@@ -57,8 +60,8 @@ test('途中で切れたURLや1文字変わったURLは復元しない', () => {
 test.each([
   ['空文字', ''],
   ['壊れたデータ', '001-broken!!'],
-  ['25個未満', encodeCalendar({ ...sampleCalendar, sweets: sampleCalendar.sweets.slice(1) })],
-  ['危険なURL', encodeCalendar(withFirstSweet({ officialUrl: 'javascript:alert(1)' }))],
+  ['24個未満', encodeCalendar({ ...sampleCalendar, sweets: sampleCalendar.sweets.slice(1) })],
+  ['長すぎる商品名', encodeCalendar(withFirstSweet({ name: 'あ'.repeat(21) }))],
   ['未知のイラストID', encodeCalendar(withFirstSweet({ illustrationId: 'unknown' }))],
 ])('%sは復元しない', (_, encoded) => {
   expect(decodeCalendar(encoded)).toBeNull()

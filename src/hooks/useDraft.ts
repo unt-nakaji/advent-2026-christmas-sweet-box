@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Sweet } from '@/types/calendar'
-import type { BasicInfo, Draft, Slot } from '@/types/draft'
+import type { Draft, Slot } from '@/types/draft'
 import { createEmptyDraft, fillEmptySlots, loadDraft, saveDraft } from '@/utils/draft'
 
 const placeInFirstEmpty = (slots: Slot[], sweet: Sweet): Slot[] => {
@@ -18,8 +18,6 @@ export function useDraft() {
 
   return {
     draft,
-    setInfo: (patch: Partial<BasicInfo>) =>
-      setDraft((current) => ({ ...current, info: { ...current.info, ...patch } })),
     addSweet: (sweet: Sweet) => updateSlots((slots) => placeInFirstEmpty(slots, sweet)),
     addCustomSweet: (sweet: Sweet) =>
       setDraft((current) => ({

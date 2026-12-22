@@ -41,20 +41,6 @@
   h1 {
     font-size: clamp(1.3rem, 5vw, 2.2rem);
   }
-
-  &__message {
-    max-height: 4.8em;
-    overflow-y: auto;
-    white-space: pre-line;
-    text-wrap: balance;
-  }
-
-  &__to,
-  &__from {
-    color: $color-green;
-    font-size: 0.875rem;
-    font-weight: 700;
-  }
 }
 
 // 与えられた領域に収まる最大サイズで5×5のグリッドを表示する
@@ -162,6 +148,46 @@
     &:hover &__leaf {
       filter: brightness(1.2);
     }
+  }
+}
+
+.christmas-day {
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid $color-bordeaux;
+  border-radius: 14px;
+  background: $color-gold-light;
+  color: $color-bordeaux;
+  line-height: 1;
+
+  &__tree {
+    width: 42cqmin;
+    fill: $color-green;
+
+    circle {
+      fill: $color-gold-light;
+    }
+  }
+
+  &__trunk {
+    fill: $color-text;
+  }
+
+  &__star {
+    fill: $color-bordeaux;
+  }
+
+  &__number {
+    font-family: $font-heading;
+    font-size: 26cqmin;
+  }
+
+  &__label {
+    font-size: 15cqmin;
+    font-weight: 700;
   }
 }
 
