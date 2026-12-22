@@ -1,0 +1,22 @@
+$color-green: #1f3d2f;
+$color-moss: #3f5c49;
+$color-bordeaux: #6e1f2b;
+$color-gold: #b08d4a;
+$color-gold-light: #e0c78f;
+$color-line: #cdb582;
+$color-ivory: #f6efdf;
+$color-paper: #eadfc7;
+$color-white: #fffaf0;
+$color-text: #3a2a1e;
+
+$font: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+$font-heading: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+
+$radius-sm: 10px;
+$radius-md: 16px;
+$radius-lg: 22px;
+
+$shadow: 0 3px 10px rgb(58 42 30 / 14%);
+
+// 横に余裕がある画面では2カラムにして高さを使い切る
+$wide: '(min-width: 800px), (orientation: landscape) and (min-width: 560px)';

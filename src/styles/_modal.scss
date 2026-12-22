@@ -1,0 +1,105 @@
+@use 'variables' as *;
+
+.modal {
+  width: min(calc(100% - 1.5rem), 440px);
+  max-width: none;
+  max-height: calc(100dvh - 1rem);
+  padding: 0;
+  border: 2px solid $color-gold;
+  border-radius: $radius-lg;
+  background: $color-ivory;
+  color: $color-text;
+
+  &::backdrop {
+    background: rgb(20 30 24 / 70%);
+  }
+
+  &__body {
+    position: relative;
+    padding: 1.25rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    > h2 {
+      padding-inline: 2rem;
+    }
+  }
+
+  &__close {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: $color-paper;
+    color: $color-bordeaux;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+}
+
+.opening {
+  &__stage {
+    position: relative;
+    width: min(180px, 36dvh);
+    margin: 0 auto 0.5rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, $color-white 30%, $color-paper);
+  }
+
+  &__star {
+    position: absolute;
+    top: calc(50% - 0.8em);
+    left: calc(50% - 0.5em);
+    color: $color-gold;
+    font-size: 1.4rem;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__day {
+    color: $color-bordeaux;
+    font-weight: 700;
+
+    span {
+      margin-left: 0.75rem;
+    }
+  }
+
+  &__comment {
+    margin: 0.4rem 0 0.25rem;
+    font-size: 0.875rem;
+    white-space: pre-line;
+    text-wrap: balance;
+  }
+
+  &__nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.75rem;
+
+    button {
+      min-height: 44px;
+      padding: 0 0.9rem;
+      border: 0;
+      border-radius: 999px;
+      background: $color-paper;
+      color: $color-bordeaux;
+      font-weight: 700;
+
+      &:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+    }
+  }
+}
+
+.modal .button {
+  margin-top: 0.5rem;
+}

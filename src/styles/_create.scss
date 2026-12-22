@@ -1,0 +1,518 @@
+@use 'variables' as *;
+
+.create {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(100%, 1120px);
+  height: 100dvh;
+  min-height: 320px;
+  margin-inline: auto;
+  padding: 0.6rem 0.75rem;
+
+  &__header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+
+    h1 {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      font-size: clamp(1.2rem, 4vw, 1.6rem);
+      text-align: center;
+      outline: 0;
+    }
+
+    a {
+      font-weight: 700;
+      text-decoration: none;
+    }
+  }
+
+  // 押せる要素に見えないよう、背景のない「点と線」の進み具合として見せる
+  &__steps {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    counter-reset: step;
+    font-size: 0.75rem;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      counter-increment: step;
+
+      &::before {
+        width: 9px;
+        height: 9px;
+        border: 1.5px solid $color-gold;
+        border-radius: 50%;
+        background: $color-gold;
+        content: '';
+      }
+
+      &:not(:last-child)::after {
+        width: 1.75rem;
+        height: 1px;
+        margin-inline: 0.5rem;
+        background: $color-gold;
+        content: '';
+      }
+
+      &[aria-current] {
+        color: $color-bordeaux;
+        font-weight: 700;
+
+        &::before {
+          border-color: $color-bordeaux;
+          background: $color-bordeaux;
+        }
+      }
+
+      &[aria-current] ~ li::before {
+        background: transparent;
+      }
+    }
+
+    span {
+      margin-left: 0.4rem;
+
+      &::before {
+        content: counter(step) '. ';
+      }
+    }
+
+    @media (max-width: 799px) {
+      li:not(:last-child)::after {
+        margin-inline: 0.3rem;
+      }
+
+      span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+  }
+
+  &__info {
+    width: min(100%, 520px);
+    max-height: 100%;
+    margin: auto;
+    padding: 1rem 1.25rem;
+    overflow-y: auto;
+    border: 2px solid $color-gold;
+    border-radius: $radius-lg;
+    background: $color-ivory;
+    text-align: center;
+  }
+
+  &__workspace {
+    display: grid;
+    flex: 1;
+    grid-template-rows: minmax(0, 1fr) 196px;
+    gap: 0.5rem;
+    min-height: 0;
+  }
+
+  &__box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-height: 0;
+
+    .calendar-stage {
+      flex: 1;
+    }
+
+    p {
+      font-size: 0.75rem;
+      text-align: center;
+    }
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+
+    p {
+      color: $color-green;
+      font-weight: 700;
+    }
+
+    .button {
+      padding: 0.5rem 1.1rem;
+    }
+  }
+
+  &__finish {
+    display: grid;
+    flex: 1;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    min-height: 0;
+  }
+
+  &__preview {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 0;
+
+    .calendar-stage {
+      flex: 1;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+    }
+
+    .calendar-header__message {
+      display: none;
+    }
+  }
+
+  &__share {
+    align-self: center;
+    padding: 1rem;
+    border: 2px solid $color-gold;
+    border-radius: $radius-lg;
+    background: $color-ivory;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 1.1rem;
+    font-size: 0.875rem;
+
+    button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: $color-bordeaux;
+      text-decoration: underline;
+    }
+  }
+
+  &__note {
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  @media #{$wide} {
+    &__workspace,
+    &__finish {
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+  }
+}
+
+.field {
+  margin-bottom: 0.6rem;
+  text-align: left;
+
+  label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 700;
+
+    small {
+      margin-left: 0.5rem;
+      color: $color-green;
+    }
+  }
+
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid $color-gold;
+    border-radius: $radius-sm;
+    background: $color-white;
+
+    &[aria-invalid='true'] {
+      border-color: $color-bordeaux;
+    }
+  }
+
+  textarea {
+    height: 4.5rem;
+    resize: none;
+  }
+
+  &__error {
+    color: $color-bordeaux;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+}
+
+.box-slot {
+  container-type: size;
+  position: relative;
+  border: 1px dashed $color-gold;
+  border-radius: $radius-sm;
+  background: rgb(255 250 240 / 45%);
+
+  &:has(&__sweet) {
+    border-style: solid;
+    background: $color-white;
+  }
+
+  &--dragging {
+    z-index: 1;
+    box-shadow: 0 6px 16px rgb(58 42 30 / 35%);
+  }
+
+  &__day {
+    position: absolute;
+    bottom: 3px;
+    left: 7px;
+    color: $color-bordeaux;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  &__sweet {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    cursor: grab;
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    user-select: none;
+
+    .sweet-illustration {
+      width: 82cqmin;
+      height: 82cqmin;
+    }
+  }
+
+  &__remove {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 2px solid $color-white;
+    border-radius: 50%;
+    background: $color-bordeaux;
+    color: $color-white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+
+    // 見た目より広いタップ領域を確保する
+    &::after {
+      position: absolute;
+      inset: -6px;
+      content: '';
+    }
+  }
+}
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+
+  // 狭い画面ではお店が増えても1行に収まる選択メニューを使う
+  &__select {
+    min-height: 40px;
+    padding: 0.3rem 1rem;
+    border: 1px solid $color-gold;
+    border-radius: 999px;
+    background: $color-white;
+    color: $color-green;
+    font: inherit;
+    font-weight: 700;
+
+    @media (min-width: 800px) {
+      display: none;
+    }
+  }
+
+  &__tabs {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem;
+
+    button {
+      padding: 0.25rem 0.45rem;
+      border: 0;
+      border-radius: 999px;
+      background: $color-paper;
+      font-size: 0.75rem;
+      font-weight: 700;
+
+      &[aria-pressed='true'] {
+        background: $color-green;
+        color: $color-white;
+      }
+    }
+  }
+
+  &__body {
+    flex: 1;
+    min-height: 0;
+    padding: 0.35rem;
+    overflow-y: auto;
+    border: 1px solid $color-line;
+    border-radius: $radius-md;
+    background: $color-paper;
+    text-align: center;
+  }
+
+  &__register {
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 800px) {
+    &__tabs {
+      display: flex;
+    }
+
+    &__tabs button {
+      padding: 0.4rem 0.9rem;
+      font-size: 0.875rem;
+    }
+
+    &__body {
+      padding: 1rem;
+    }
+  }
+}
+
+.sweet-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 800px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+}
+
+.sweet-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0.3rem 0.15rem;
+  border: 0;
+  border-radius: $radius-sm;
+  background: $color-white;
+  box-shadow: $shadow;
+  font-size: 0.65rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  transition: background 0.15s;
+
+  .sweet-illustration {
+    width: 40px;
+  }
+
+  &--selected {
+    outline: 2px solid $color-bordeaux;
+    outline-offset: -2px;
+  }
+
+  &__numbers {
+    position: absolute;
+    top: 0.2rem;
+    left: 0.2rem;
+    min-width: 1.6em;
+    padding: 0.1em 0.45em;
+    border-radius: 999px;
+    background: $color-bordeaux;
+    color: $color-white;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  &:hover:enabled {
+    background: $color-ivory;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @media (min-width: 800px) {
+    padding: 0.5rem;
+    border-radius: $radius-md;
+    font-size: 0.8rem;
+
+    .sweet-illustration {
+      width: min(80px, 11dvh);
+    }
+  }
+}
+
+.sweet-form {
+  margin-top: 0.5rem;
+}
+
+.illustration-picker {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0.25rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  border: 0;
+
+  legend {
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  label {
+    position: relative;
+    padding: 0.15rem;
+    border: 2px solid $color-paper;
+    border-radius: $radius-sm;
+    background: $color-white;
+    cursor: pointer;
+
+    &:has(:checked) {
+      border-color: $color-bordeaux;
+      background: $color-paper;
+    }
+
+    &:has(:focus-visible) {
+      outline: 3px solid $color-green;
+    }
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,123 @@
+@use 'variables' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: $color-ivory;
+  color: $color-text;
+  font-family: $font;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: $color-green;
+  font-family: $font-heading;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: $color-bordeaux;
+}
+
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid $color-green;
+  outline-offset: 2px;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid $color-gold;
+  border-radius: 999px;
+  background: $color-bordeaux;
+  box-shadow: $shadow;
+  color: $color-white;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  transition: filter 0.15s;
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &--ghost {
+    background: $color-white;
+    color: $color-green;
+
+    &:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+  }
+
+  small {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 500;
+  }
+}
+
+.new-tab-icon {
+  width: 1.1em;
+  height: 1.1em;
+  margin-left: 0.4em;
+  vertical-align: -0.15em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sweet-illustration {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,66 @@
+@use 'variables' as *;
+
+// 左右の縁を飾る線画。狭い画面では絵を縮めず、画面の端で切って見せる
+body {
+  --botanical-size: 104px;
+  --botanical-visible: 74px;
+  --botanical-top: 0px;
+
+  @media (min-width: 1240px) {
+    --botanical-size: min(13vw, 200px);
+    --botanical-visible: var(--botanical-size);
+  }
+
+  &::before,
+  &::after {
+    position: fixed;
+    z-index: -1;
+    top: var(--botanical-top);
+    bottom: 0;
+    width: var(--botanical-visible);
+    background-repeat: repeat-y;
+    background-size: var(--botanical-size) auto;
+    content: '';
+    pointer-events: none;
+  }
+
+  &::before {
+    left: 0;
+    background-image: url('@/assets/images/botanical-left.svg');
+    background-position: right top;
+  }
+
+  &::after {
+    right: 0;
+    background-image: url('@/assets/images/botanical-right.svg');
+    background-position: left top;
+  }
+}
+
+// 作成ページは左右の余白が狭いので、その幅に合わせる。余白がなければ見出しの下から始める
+[data-page='create'] body {
+  --botanical-top: 4.5rem;
+
+  @media (min-width: 1240px) {
+    --botanical-visible: min(calc((100vw - 1120px) / 2), 200px);
+    --botanical-size: calc(var(--botanical-visible) * 1.25);
+    --botanical-top: 0px;
+  }
+}
+
+.calendar-header,
+.calendar-progress,
+.create__bar,
+.create__box > p,
+.home > p {
+  text-shadow:
+    0 0 3px $color-ivory,
+    0 0 3px $color-ivory,
+    0 0 6px $color-ivory,
+    0 0 6px $color-ivory;
+}
+
+.home > p {
+  max-width: calc(100vw - 6.5rem);
+  text-wrap: balance;
+}

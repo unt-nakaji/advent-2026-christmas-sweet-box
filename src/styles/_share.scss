@@ -1,0 +1,44 @@
+@use 'variables' as *;
+
+.share {
+  text-align: center;
+
+  p {
+    margin-top: 0.3rem;
+    font-size: 0.8rem;
+  }
+
+  &__url {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid $color-gold;
+    border-radius: 999px;
+    background: $color-white;
+    text-overflow: ellipsis;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+
+    .button {
+      margin: 0;
+      padding-inline: 0.9rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  &__warning,
+  &__message {
+    color: $color-bordeaux;
+    font-weight: 700;
+  }
+
+  &__message {
+    min-height: 1.6em;
+  }
+}
