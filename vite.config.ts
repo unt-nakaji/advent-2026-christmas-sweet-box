@@ -16,7 +16,6 @@ export default defineConfig({
       input: {
         home: fileURLToPath(new URL('./index.html', import.meta.url)),
         create: fileURLToPath(new URL('./create/index.html', import.meta.url)),
-        calendar: fileURLToPath(new URL('./calendar/index.html', import.meta.url)),
       },
     },
   },

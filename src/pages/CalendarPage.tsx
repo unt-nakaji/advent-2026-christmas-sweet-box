@@ -1,13 +1,13 @@
-import { useId, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import { CalendarGrid } from '@/components/calendar/CalendarGrid'
 import { CalendarHeader } from '@/components/calendar/CalendarHeader'
 import { CalendarProgress } from '@/components/calendar/CalendarProgress'
 import { OpeningModal } from '@/components/calendar/OpeningModal'
 import { Modal } from '@/components/common/Modal'
 import { ShareArea } from '@/components/share/ShareArea'
-import { useCalendar } from '@/hooks/useCalendar'
 import { useOpeningState } from '@/hooks/useOpeningState'
 import type { CalendarData } from '@/types/calendar'
+import { decodeCalendar } from '@/utils/compression'
 import { getCreateUrl, getSiteRoot } from '@/utils/url'
 
 type Selection = {
@@ -74,19 +74,15 @@ function CalendarView({ calendar }: { calendar: CalendarData }) {
   )
 }
 
-export function CalendarPage() {
-  const { calendar, isEmpty } = useCalendar()
+export function CalendarPage({ encoded }: { encoded: string }) {
+  const calendar = useMemo(() => decodeCalendar(encoded), [encoded])
 
   if (calendar) return <CalendarView key={calendar.id} calendar={calendar} />
 
   return (
     <main className="home">
-      <h1>{isEmpty ? 'カレンダーが指定されていません' : 'カレンダーを開けませんでした'}</h1>
-      <p>
-        {isEmpty
-          ? '贈り主から届いた共有URLを開いてください。'
-          : 'URLが途中で切れているか、壊れている可能性があります。もう一度URLをご確認ください。'}
-      </p>
+      <h1>カレンダーを開けませんでした</h1>
+      <p>URLが途中で切れているか、壊れている可能性があります。もう一度URLをご確認ください。</p>
       <a className="button" href={getSiteRoot()}>
         トップページへ
       </a>

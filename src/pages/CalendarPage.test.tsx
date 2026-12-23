@@ -1,14 +1,14 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, test } from 'vitest'
+import App from '@/App'
 import { sampleCalendar } from '@/data/sampleCalendar'
-import { CalendarPage } from '@/pages/CalendarPage'
 import type { CalendarData } from '@/types/calendar'
 import { encodeCalendar } from '@/utils/compression'
 
 const show = (calendar: CalendarData) => {
   location.hash = encodeCalendar(calendar)
-  return render(<CalendarPage />)
+  return render(<App />)
 }
 
 const openDoor = (day: number) =>
@@ -32,7 +32,7 @@ test('好きな扉を開けると商品詳細が表示され、履歴が再読�
   )
 
   unmount()
-  render(<CalendarPage />)
+  render(<App />)
   expect(screen.getByRole('button', { name: /^13番.*開封済み/ })).toBeInTheDocument()
   expect(screen.getByRole('status')).toHaveTextContent('開封済み 1個 ／ 未開封 23個')
 })
@@ -82,12 +82,18 @@ test('24個すべて開封すると完成メッセージを表示する', async 
   expect(screen.getByRole('status')).toHaveTextContent('Merry Christmas!')
 })
 
-test('ハッシュが空、または壊れている場合は案内を表示する', () => {
-  const { unmount } = render(<CalendarPage />)
-  expect(screen.getByText('カレンダーが指定されていません')).toBeInTheDocument()
+test('ハッシュが空ならトップを、壊れていれば案内を表示する', () => {
+  const { unmount } = render(<App />)
+  expect(screen.getByRole('link', { name: 'カレンダーを作る' })).toBeInTheDocument()
   unmount()
 
   location.hash = 'broken'
-  render(<CalendarPage />)
+  render(<App />)
   expect(screen.getByText('カレンダーを開けませんでした')).toBeInTheDocument()
+})
+
+test('トップページを開いたままハッシュが付いても、カレンダーに切り替わる', async () => {
+  render(<App />)
+  location.hash = encodeCalendar(sampleCalendar)
+  expect(await screen.findByRole('button', { name: '1番の扉を開ける' })).toBeInTheDocument()
 })

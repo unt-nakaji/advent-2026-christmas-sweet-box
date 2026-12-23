@@ -9,7 +9,7 @@ import { presetSweets } from '@/data/sweets'
 import { useDraft } from '@/hooks/useDraft'
 import type { CalendarData } from '@/types/calendar'
 import { issueCalendar } from '@/utils/draft'
-import { createShareUrl, getSiteRoot } from '@/utils/url'
+import { createCalendarUrl, getSiteRoot } from '@/utils/url'
 import { SWEET_COUNT } from '@/utils/validation'
 
 const stepTitles = {
@@ -118,7 +118,7 @@ export function CreatePage() {
               headingId={shareHeadingId}
             />
             <div className="create__links">
-              <a href={createShareUrl(calendar)} target="_blank" rel="noreferrer">
+              <a href={createCalendarUrl(calendar)} target="_blank" rel="noreferrer">
                 開いて試す
               </a>
               <button type="button" onClick={() => setStep('sweets')}>

@@ -1,10 +1,11 @@
 import { beforeEach, expect, test } from 'vitest'
 import { sampleCalendar } from '@/data/sampleCalendar'
+import { PRODUCTION_URL } from '@/data/site'
 import { presetByCode, presetSweets } from '@/data/sweets'
 import type { CalendarData, Sweet } from '@/types/calendar'
 import { decodeCalendar, encodeCalendar } from '@/utils/compression'
 import { createCalendarId } from '@/utils/id'
-import { createShareUrl } from '@/utils/url'
+import { createCalendarUrl } from '@/utils/url'
 
 const customSweet: Sweet = {
   id: 'custom-1',
@@ -21,8 +22,8 @@ const withFirstSweet = (sweet: object): CalendarData => ({
 beforeEach(() => localStorage.clear())
 
 test('サブパスを保った短い共有URLを生成し、元のデータに復元できる', () => {
-  const url = new URL(createShareUrl(sampleCalendar, 'https://user.github.io/repo/'))
-  expect(url.origin + url.pathname).toBe('https://user.github.io/repo/calendar/')
+  const url = new URL(createCalendarUrl(sampleCalendar, PRODUCTION_URL))
+  expect(url.origin + url.pathname).toBe('https://unt-nakaji.github.io/advent2026/')
   expect(url.hash).toMatch(/^#000-[\w-]+$/)
   expect(url.href.length).toBeLessThan(400)
   expect(decodeCalendar(url.hash.slice(1))).toEqual(sampleCalendar)

@@ -1,7 +1,7 @@
 import { SweetIllustration } from '@/components/sweets/SweetIllustration'
 import { sampleCalendar } from '@/data/sampleCalendar'
 import { SITE_NAME_LINES } from '@/data/site'
-import { createShareUrl, getCreateUrl } from '@/utils/url'
+import { createCalendarUrl, getCreateUrl } from '@/utils/url'
 
 const heroIllustrations = ['candy', 'gummy', 'chocolate', 'gingerbread', 'macaron'] as const
 
@@ -22,7 +22,7 @@ export function HomePage() {
       <a className="button" href={getCreateUrl()}>
         カレンダーを作る
       </a>
-      <a className="button button--ghost" href={createShareUrl(sampleCalendar)}>
+      <a className="button button--ghost" href={createCalendarUrl(sampleCalendar)}>
         サンプルカレンダーで遊ぶ
       </a>
     </main>
